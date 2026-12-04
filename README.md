@@ -1,6 +1,24 @@
-# InteractGesture
+# InteractGesture: Progressive Chunk Guidance for Continuous Streaming Co-Speech Gesture Control
 
-Inference code for [InteractGesture](https://arxiv.org/abs/2608.25734): Synchronous Chunk Guidance, Progressive Chunk Guidance, and circle generation.
+### [[Project Page]](https://www.ekkasit.com/interactgesture-page/) [[Paper]](https://arxiv.org/abs/2608.25734)
+
+![InteractGesture overview](https://www.ekkasit.com/interactgesture-page/assets/landing.png)
+
+If you find our code or paper helpful, please consider starring our repository and citing:
+
+```bibtex
+@misc{pinyoanuntapong2026interactgestureprogressivechunkguidance,
+  title={InteractGesture: Progressive Chunk Guidance for Continuous Streaming Co-Speech Gesture Control},
+  author={Ekkasit Pinyoanuntapong and Ajinkya Deogade and Paul Streli and Wenjing Zhang and Joanna Materzynska and Pu Wang and Vittorio Ferrari and Jie Shen},
+  year={2026},
+  eprint={2608.25734},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2608.25734}
+}
+```
+
+Inference code for Synchronous Chunk Guidance, Progressive Chunk Guidance, and circle generation.
 
 ## Setup
 
