@@ -33,7 +33,7 @@ python evaluate.py --assets /path/to/GestureLSM --schedule progressive
 
 Both use the 15 speaker-2 test recordings, absolute wrist/elbow targets, densities 1/2/5, 20 DDIM steps, and a 10 cm failure threshold. Metrics are saved under `outputs/<schedule>/metrics.json`.
 
-## Circle generation
+## Generation
 
 ```bash
 python generate.py --assets /path/to/GestureLSM --audio /path/to/recording.wav --gt /path/to/recording.npz
