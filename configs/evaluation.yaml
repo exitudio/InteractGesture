@@ -1,0 +1,128 @@
+seed: 42
+vqvae_upper_path: ./ckpt/net_300000_upper.pth
+vqvae_hands_path: ./ckpt/net_300000_hands.pth
+vqvae_lower_path: ./ckpt/net_300000_lower.pth
+pre_frames: 4
+pose_length: 128
+vqvae_squeeze_scale: 4
+vqvae_latent_scale: 5
+vae_length: 240
+vae_test_len: 32
+data:
+  name_pyfile: dataloaders.beat_sep_lower
+  class_name: CustomDataset
+  train_bs: 128
+  multi_length_training:
+  - 1.0
+  root_path: ./
+  beat_align: true
+  pose_rep: smplxflame_30
+  pose_norm: true
+  pose_fps: 30
+  rot6d: true
+  pose_dims: 825
+  pose_length: 128
+  stride: 20
+  test_length: 128
+  audio_sr: 16000
+  audio_fps: 16000
+  audio_norm: false
+  data_path_1: ./datasets/hub/
+  data_path: ./datasets/BEAT_SMPL/beat_v2.0.0/beat_english_v2.0.0/
+  training_speakers:
+  - 2
+  additional_data: false
+  cache_path: ./datasets/beat_cache/beat_smplx_en_emage_2_128/
+  new_cache: false
+  disable_filtering: false
+  clean_first_seconds: 0
+  clean_final_seconds: 0
+  audio_rep: onset+amplitude
+  word_rep: textgrid
+  t_pre_encoder: fasttext
+  facial_rep: smplxflame_30
+  id_rep: onehot
+  emo_rep: null
+  sem_rep: null
+  test_clip: false
+  onset_rep: true
+model:
+  model_name: Diffusion
+  g_name: GestureDiffusion
+  do_classifier_free_guidance: false
+  guidance_scale: 1.5
+  n_steps: 20
+  use_exp: false
+  denoiser:
+    target: models.denoiser.GestureDenoiser
+    params:
+      input_dim: 128
+      latent_dim: 256
+      ff_size: 1024
+      num_layers: 8
+      num_heads: 4
+      dropout: 0.1
+      activation: gelu
+      n_seed: 8
+      seq_len: 32
+      flip_sin_to_cos: true
+      freq_shift: 0.0
+      cond_proj_dim: 256
+      use_exp: ${model.use_exp}
+  scheduler:
+    target: diffusers.DDIMScheduler
+    num_inference_steps: 20
+    eta: 0.0
+    params:
+      num_train_timesteps: 1000
+      beta_start: 0.00085
+      beta_end: 0.012
+      beta_schedule: squaredcos_cap_v2
+      prediction_type: sample
+      clip_sample: false
+      timestep_spacing: leading
+      set_alpha_to_one: true
+      steps_offset: 0
+  modality_encoder:
+    target: models.layers.modality_encoder.ModalityEncoder
+    params:
+      data_path: ./datasets/BEAT_SMPL/beat_v2.0.0/beat_english_v2.0.0/
+      t_fix_pre: false
+      audio_dim: 256
+      audio_in: 2
+      raw_audio: false
+      latent_dim: 256
+      audio_fps: 30
+      target_length: 128
+      spatial_temporal: true
+      use_exp: ${model.use_exp}
+control_eval:
+  enabled: true
+  name: ''
+  joints:
+  - - left_wrist
+  - - right_wrist
+  - - left_elbow
+  - - right_elbow
+  - - left_wrist
+    - right_wrist
+    - left_elbow
+    - right_elbow
+  densities:
+  - 1
+  - 2
+  - 5
+  max_samples: 15
+  space: absolute
+  threshold_m: 0.1
+  seed: 42
+  iters_early: 0
+  iters_late: 30
+  late_start: 100
+  post_iters: 40
+  scale: 0.5
+  weight: 1.0
+  active_norm: linear
+  chunk_delay: 0
+  log_every: 0
+  freeze_root: false
