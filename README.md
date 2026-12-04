@@ -44,3 +44,7 @@ The default is the existing right-index circle at frames 300–400, in pelvis-lo
 ## 🙏 Acknowledgments
 
 Our code builds on [GestureLSM](https://github.com/andypinxinliu/GestureLSM). We also thank [SynTalker](https://github.com/RobinWitch/SynTalker), [EMAGE](https://github.com/PantoMatrix/PantoMatrix/tree/main/scripts/EMAGE_2024), [DiffuseStyleGesture](https://github.com/YoungSeng/DiffuseStyleGesture), and [GMD](https://github.com/korrawe/guided-motion-diffusion) for sharing their code and research.
+
+## License
+
+This code is released under the [MIT License](LICENSE).
