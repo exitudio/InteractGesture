@@ -40,3 +40,7 @@ python generate.py --assets /path/to/GestureLSM --audio /path/to/recording.wav -
 ```
 
 The default is the existing right-index circle at frames 300–400, in pelvis-local coordinates, with Progressive Chunk Guidance. Motion and target NPZ files plus the audio are saved under `outputs/circle/`.
+
+## 🙏 Acknowledgments
+
+Our code builds on [GestureLSM](https://github.com/andypinxinliu/GestureLSM). We also thank [SynTalker](https://github.com/RobinWitch/SynTalker), [EMAGE](https://github.com/PantoMatrix/PantoMatrix/tree/main/scripts/EMAGE_2024), [DiffuseStyleGesture](https://github.com/YoungSeng/DiffuseStyleGesture), and [GMD](https://github.com/korrawe/guided-motion-diffusion) for sharing their code and research.
