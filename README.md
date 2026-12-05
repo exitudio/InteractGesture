@@ -48,3 +48,5 @@ Our code builds on [GestureLSM](https://github.com/andypinxinliu/GestureLSM). We
 ## License
 
 This code is released under the [MIT License](LICENSE).
+
+Note that the third-party projects acknowledged above each have their own respective licenses, which must also be followed when using their code.
