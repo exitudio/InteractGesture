@@ -43,8 +43,10 @@ The default is the existing right-index circle at frames 300–400, in pelvis-lo
 
 ## 🙏 Acknowledgments
 
-Note that our code depends on other libraries, including [GestureLSM](https://github.com/andypinxinliu/GestureLSM), [SynTalker](https://github.com/RobinWitch/SynTalker), [EMAGE](https://github.com/PantoMatrix/PantoMatrix/tree/main/scripts/EMAGE_2024), [DiffuseStyleGesture](https://github.com/YoungSeng/DiffuseStyleGesture), [GMD](https://github.com/korrawe/guided-motion-diffusion), and [MaskControl](https://github.com/exitudio/MaskControl/), which each have their own respective licenses that must also be followed.
+Our code builds on [GestureLSM](https://github.com/andypinxinliu/GestureLSM). We also thank [SynTalker](https://github.com/RobinWitch/SynTalker), [EMAGE](https://github.com/PantoMatrix/PantoMatrix/tree/main/scripts/EMAGE_2024), [DiffuseStyleGesture](https://github.com/YoungSeng/DiffuseStyleGesture), [GMD](https://github.com/korrawe/guided-motion-diffusion), and [MaskControl](https://github.com/exitudio/MaskControl/) for sharing their code and research.
 
 ## License
 
 This code is released under the [MIT License](LICENSE).
+
+Note that the third-party projects acknowledged above each have their own respective licenses, which must also be followed when using their code.
